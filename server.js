@@ -24,6 +24,9 @@ app.get('/api/health', (req, res) => {
   res.json({ ok: true, app: 'MediLink AI', hora: new Date().toISOString() });
 });
 
+const integrationRoutes = require('./src/routes/integration');
+app.use('/api/integracion', integrationRoutes);
+
 app.use((req, res) => {
   res.status(404).json({ error: 'Ruta no encontrada' });
 });

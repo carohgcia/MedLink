@@ -37,11 +37,13 @@ function extractJSON(text) {
   return JSON.parse(cleaned);
 }
 
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+
 async function normalizeRecord(rawRecord, hospitalName, sourceRecordId) {
   const userMessage = `Hospital de origen: ${hospitalName}\nExpediente original:\n${JSON.stringify(rawRecord, null, 2)}`;
   let lastErrors = [];
 
-  for (let attempt = 1; attempt <= 2; attempt++) {
+  for (let attempt = 1; attempt <= 4; attempt++) {
     try {
       const text = await askAI(SYSTEM_PROMPT, userMessage);
       const normalized = extractJSON(text);
@@ -54,6 +56,8 @@ async function normalizeRecord(rawRecord, hospitalName, sourceRecordId) {
     } catch (err) {
       lastErrors = [err.message];
     }
+    // Espera creciente antes de reintentar
+    if (attempt < 4) await sleep(attempt * 2000);
   }
 
   const error = new Error('La IA no devolvió una respuesta válida');
