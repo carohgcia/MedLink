@@ -1,0 +1,42 @@
+{
+  "id": "A",
+  "nombre": "Hospital A",
+  "expedientes": [
+    {
+      "id_expediente": "A-001",
+      "nombre_completo": "Juan Pérez",
+      "fecha_nacimiento": "1981-05-12",
+      "tipo_sangre": "O+",
+      "alergias": ["Penicilina"],
+      "diagnostico": "Hipertensión",
+      "fecha_atencion": "2023-03-15"
+    },
+    {
+      "id_expediente": "A-002",
+      "nombre_completo": "María López Hernández",
+      "fecha_nacimiento": "1990-11-03",
+      "tipo_sangre": "A+",
+      "alergias": [],
+      "diagnostico": "Asma",
+      "fecha_atencion": "2023-06-20"
+    },
+    {
+      "id_expediente": "A-003",
+      "nombre_completo": "Juan Pérez",
+      "fecha_nacimiento": "1975-09-30",
+      "tipo_sangre": "B+",
+      "alergias": ["Polen"],
+      "diagnostico": "Gastritis",
+      "fecha_atencion": "2023-08-02"
+    },
+    {
+      "id_expediente": "A-004",
+      "nombre_completo": "Carlos Ramírez",
+      "fecha_nacimiento": "1968-02-21",
+      "alergias": ["Sulfas"],
+      "diagnostico": "Diabetes tipo 2",
+      "fecha_atencion": "2023-09-10"
+    }
+  ]
+}
+

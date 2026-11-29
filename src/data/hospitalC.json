@@ -1,0 +1,25 @@
+{
+  "id": "C",
+  "nombre": "Hospital C",
+  "expedientes": [
+    {
+      "folio": "C-001",
+      "paciente": "Juan Pérez",
+      "nacimiento": "12/05/1981",
+      "grupo_sanguineo": "O positivo",
+      "antecedentes_alergicos": ["Penicilina"],
+      "padecimiento": "Presión arterial alta",
+      "fecha_consulta": "05/07/2024"
+    },
+    {
+      "folio": "C-002",
+      "paciente": "Luis Gómez",
+      "nacimiento": "08/01/1995",
+      "grupo_sanguineo": "O negativo",
+      "antecedentes_alergicos": [],
+      "padecimiento": "Dolor lumbar",
+      "fecha_consulta": "14/08/2024"
+    }
+  ]
+}
+
