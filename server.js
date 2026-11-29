@@ -27,6 +27,9 @@ app.get('/api/health', (req, res) => {
 const integrationRoutes = require('./src/routes/integration');
 app.use('/api/integracion', integrationRoutes);
 
+const assistantRoutes = require('./src/routes/assistant');
+app.use('/api/asistente', assistantRoutes);
+
 app.use((req, res) => {
   res.status(404).json({ error: 'Ruta no encontrada' });
 });
