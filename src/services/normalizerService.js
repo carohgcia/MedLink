@@ -1,8 +1,13 @@
 // src/services/normalizerService.js
 // Normaliza expedientes de cualquier hospital al esquema universal.
+// Usa caché en SQLite: cada expediente se normaliza con la IA una sola vez.
 
+const crypto = require('crypto');
 const { askAI } = require('./aiClient');
 const { validateNormalized } = require('./schemaValidator');
+const db = require('../db/database');
+
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 const SYSTEM_PROMPT = `Eres un componente de normalización de expedientes médicos FICTICIOS para un prototipo académico.
 Recibes un expediente JSON de un hospital y lo conviertes al esquema universal.
@@ -37,9 +42,19 @@ function extractJSON(text) {
   return JSON.parse(cleaned);
 }
 
-const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+// Clave de caché: si cambia el contenido del expediente, cambia la clave
+function cacheKey(rawRecord, hospitalName, sourceRecordId) {
+  const content = `${hospitalName}|${sourceRecordId}|${JSON.stringify(rawRecord)}`;
+  return crypto.createHash('sha256').update(content).digest('hex');
+}
 
 async function normalizeRecord(rawRecord, hospitalName, sourceRecordId) {
+  // 1. ¿Ya se normalizó antes? Se usa la caché y no se llama a la IA
+  const key = cacheKey(rawRecord, hospitalName, sourceRecordId);
+  const cached = db.getCached(key);
+  if (cached) return cached;
+
+  // 2. Llamada a la IA con reintentos y espera creciente
   const userMessage = `Hospital de origen: ${hospitalName}\nExpediente original:\n${JSON.stringify(rawRecord, null, 2)}`;
   let lastErrors = [];
 
@@ -50,13 +65,15 @@ async function normalizeRecord(rawRecord, hospitalName, sourceRecordId) {
       const { valid, errors } = validateNormalized(normalized);
 
       if (valid) {
-        return { ...normalized, source: hospitalName, sourceRecordId };
+        // Estos campos los agrega el sistema, no la IA
+        const result = { ...normalized, source: hospitalName, sourceRecordId };
+        db.setCached(key, result); // solo se cachean respuestas VÁLIDAS
+        return result;
       }
       lastErrors = errors;
     } catch (err) {
       lastErrors = [err.message];
     }
-    // Espera creciente antes de reintentar
     if (attempt < 4) await sleep(attempt * 2000);
   }
 
@@ -67,4 +84,3 @@ async function normalizeRecord(rawRecord, hospitalName, sourceRecordId) {
 }
 
 module.exports = { normalizeRecord };
-

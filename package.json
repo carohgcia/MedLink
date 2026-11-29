@@ -2,11 +2,13 @@
   "name": "medilink-ai",
   "version": "1.0.0",
   "description": "",
-  "main": "index.js",
   "scripts": {
     "start": "node server.js",
-    "dev": "node --watch server.js"
+    "dev": "node --watch server.js",
+    "preload": "node scripts/preload.js",
+    "reset": "node scripts/reset-data.js"
   },
+  "main": "index.js",
   "keywords": [],
   "author": "",
   "license": "ISC",

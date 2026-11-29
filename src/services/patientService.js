@@ -2,6 +2,7 @@
 // Lógica de negocio de pacientes: validación y operaciones sobre el store.
 
 const PatientStore = require('../data-structures/PatientStore');
+const db = require('../db/database');
 
 // Una única instancia compartida por toda la aplicación
 const store = new PatientStore();
@@ -41,10 +42,12 @@ function registerPatient(data) {
     err.details = errors;
     throw err;
   }
-  return store.add({
+    const patient = store.add({
     ...data,
     fullName: data.fullName.trim(),
   });
+  db.savePatient(patient);
+  return patient;
 }
 
 function getPatient(id) {

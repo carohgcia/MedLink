@@ -47,6 +47,14 @@ class PatientStore {
   count() {
     return this.patients.size;
   }
+  
+   // Restaura un paciente guardado (reconstruye el Set y el contador de IDs)
+  restore(p) {
+    p.recordIds = new Set(p.records.map((r) => r.recordId));
+    this.patients.set(p.id, p);
+    const n = parseInt(p.id.slice(2), 10);
+    if (n > this.counter) this.counter = n;
+  }
 
   // Asocia un expediente a un paciente, sin duplicados.
   // Devuelve false si el expediente ya estaba asociado.

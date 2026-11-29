@@ -1,6 +1,6 @@
 // src/services/integrationService.js
 // Importa expedientes, detecta coincidencias, procesa la decisión humana
-// y construye el historial médico unificado.
+// y construye el historial médico unificado. Persiste en SQLite.
 
 const hospitalService = require('./hospitalService');
 const patientService = require('./patientService');
@@ -8,8 +8,14 @@ const { normalizeRecord } = require('./normalizerService');
 const { findMatches } = require('./matcherService');
 const { normalizeText } = require('./stringUtils');
 const ImportStore = require('../data-structures/ImportStore');
+const db = require('../db/database');
 
 const store = new ImportStore();
+
+// ---------- Carga inicial desde SQLite a los Map ----------
+db.loadPatients().forEach((p) => patientService.store.restore(p));
+db.loadRecords().forEach((r) => store.addRecord(r));
+db.loadMatches().forEach((m) => store.addMatch(m));
 
 function httpError(status, message) {
   const err = new Error(message);
@@ -21,7 +27,6 @@ function getRecordId(r) {
   return r.id_expediente || r.record_id || r.folio || null;
 }
 
-// Crea un paciente nuevo a partir de un expediente normalizado
 function createPatientFrom(rec) {
   const n = rec.normalized;
   return patientService.registerPatient({
@@ -43,13 +48,15 @@ function attach(rec, patient) {
     visitDate: rec.normalized.visitDate,
     diagnosis: rec.normalized.diagnosis,
   });
+  db.savePatient(patient);
+  db.saveRecord(rec);
 }
 
-// Un expediente sin coincidencias genera un paciente nuevo
 function assignNew(rec) {
   const n = rec.normalized;
   if (!n.name || !n.birthDate) {
-    rec.status = 'requiere_revision'; // faltan datos para identificar a la persona
+    rec.status = 'requiere_revision';
+    db.saveRecord(rec);
     return;
   }
   attach(rec, createPatientFrom(rec));
@@ -61,15 +68,17 @@ function hasPendingMatches(recordId) {
   );
 }
 
-// Compara el expediente recién importado con los ya existentes
 function detectMatches(rec) {
   const all = store.allRecords().map((r) => r.normalized);
-  const found = findMatches(all); // usa el índice Map por fecha de nacimiento
+  const found = findMatches(all);
   const created = [];
   for (const m of found) {
     if (m.recordA !== rec.recordId && m.recordB !== rec.recordId) continue;
     const match = { ...m, id: m.id.replace('|', '_'), createdAt: new Date().toISOString() };
-    if (store.addMatch(match)) created.push(match);
+    if (store.addMatch(match)) {
+      db.saveMatch(match);
+      created.push(match);
+    }
   }
   return created;
 }
@@ -81,7 +90,7 @@ async function importRecord(hospitalId, recordId) {
   if (!raw) throw httpError(404, 'Expediente no encontrado');
   if (store.hasRecord(recordId)) throw httpError(409, 'Ese expediente ya fue importado');
 
-  // La IA normaliza; el original se conserva intacto
+  // La IA normaliza (o se usa la caché); el original se conserva intacto
   const normalized = await normalizeRecord(raw, hospital.nombre, recordId);
 
   const rec = {
@@ -95,6 +104,7 @@ async function importRecord(hospitalId, recordId) {
     status: 'pendiente_coincidencia',
   };
   store.addRecord(rec);
+  db.saveRecord(rec);
 
   const newMatches = detectMatches(rec);
   if (newMatches.length === 0) assignNew(rec);
@@ -114,14 +124,13 @@ function resolveMatch(matchId, decision) {
   if (decision === 'rechazar') {
     m.status = 'rechazada';
     m.resolvedAt = new Date().toISOString();
-    // Si un expediente quedó sin ninguna coincidencia pendiente, se vuelve paciente propio
+    db.saveMatch(m);
     for (const r of [a, b]) {
       if (!r.patientId && !hasPendingMatches(r.recordId)) assignNew(r);
     }
     return m;
   }
 
-  // Confirmar
   if (a.patientId && b.patientId && a.patientId !== b.patientId) {
     throw httpError(409, 'Los expedientes pertenecen a pacientes distintos; se requiere fusión manual');
   }
@@ -139,8 +148,8 @@ function resolveMatch(matchId, decision) {
 
   m.status = 'confirmada';
   m.resolvedAt = new Date().toISOString();
+  db.saveMatch(m);
 
-  // Coincidencias que ya quedaron resueltas por transitividad
   for (const other of store.allMatches()) {
     if (other.status !== 'pendiente') continue;
     const x = store.getRecord(other.recordA);
@@ -148,15 +157,15 @@ function resolveMatch(matchId, decision) {
     if (x.patientId && x.patientId === y.patientId) {
       other.status = 'redundante';
       other.resolvedAt = new Date().toISOString();
+      db.saveMatch(other);
     }
   }
   return m;
 }
 
 // ---------- Historial unificado ----------
-// Agrupa valores iguales (sin acentos ni mayúsculas) y recuerda su procedencia
 function groupBySource(items) {
-  const map = new Map(); // Map<claveNormalizada, { value, sources:Set }>
+  const map = new Map();
   for (const { value, source } of items) {
     if (!value) continue;
     const key = normalizeText(value);
@@ -170,7 +179,6 @@ function getUnifiedProfile(patientId) {
   const patient = patientService.getPatient(patientId);
   const recs = store.allRecords().filter((r) => r.patientId === patientId);
 
-  // Línea de tiempo cronológica (fechas nulas al final)
   const timeline = recs
     .map((r) => ({
       recordId: r.recordId,
@@ -182,7 +190,7 @@ function getUnifiedProfile(patientId) {
       normalizedFields: r.normalized.normalizedFields,
       missingFields: r.normalized.missingFields,
       needsReview: r.normalized.needsReview,
-      original: r.original, // dato original intacto
+      original: r.original,
     }))
     .sort((x, y) => {
       if (!x.visitDate && !y.visitDate) return 0;
@@ -198,7 +206,6 @@ function getUnifiedProfile(patientId) {
   const bloodTypes = groupBySource(recs.map((r) => ({ value: r.normalized.bloodType, source: r.hospital })));
   const birthDates = groupBySource(recs.map((r) => ({ value: r.normalized.birthDate, source: r.hospital })));
 
-  // Contradicciones: se muestran, nunca se eliminan
   const conflicts = [];
   if (bloodTypes.length > 1) conflicts.push({ field: 'bloodType', values: bloodTypes });
   if (birthDates.length > 1) conflicts.push({ field: 'birthDate', values: birthDates });
@@ -230,7 +237,6 @@ function listRecords() {
   }));
 }
 
-// Contadores para el dashboard
 function getSummary() {
   return {
     patients: patientService.store.count(),
