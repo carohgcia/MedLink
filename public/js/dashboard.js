@@ -5,8 +5,8 @@ const STATUS_LABELS = {
   requiere_revision: ['Requiere revisión', 'danger'],
 };
 
-function statCard(iconName, value, label, cls = '') {
-  return `<div class="card stat ${cls}"><div class="icon">${icon(iconName, 22)}</div><div class="value">${esc(value)}</div><div class="label">${esc(label)}</div></div>`;
+function statCard(iconName, value, label, cls = '', href = '#/dashboard') {
+  return `<a class="card stat link ${cls}" href="${href}"><div class="icon">${icon(iconName, 22)}</div><div class="value">${esc(value)}</div><div class="label">${esc(label)}</div></a>`;
 }
 
 async function renderDashboard(view) {
@@ -27,11 +27,11 @@ async function renderDashboard(view) {
 
   view.innerHTML = `
     <div class="grid grid-5">
-      ${statCard('pacientes', summary.patients, 'Pacientes')}
-      ${statCard('hospitales', summary.hospitals, 'Hospitales registrados', 'teal')}
-      ${statCard('importados', summary.importedRecords, 'Expedientes importados')}
-      ${statCard('normalizados', summary.normalizedRecords, 'Expedientes normalizados', 'teal')}
-      ${statCard('pendientes', summary.pendingMatches, 'Coincidencias pendientes', pending > 0 ? 'warn' : '')}
+      ${statCard('pacientes', summary.patients, 'Pacientes', '', '#/pacientes')}
+      ${statCard('hospitales', summary.hospitals, 'Hospitales registrados', 'teal', '#/hospitales')}
+      ${statCard('importados', summary.importedRecords, 'Expedientes importados', '', '#/integracion')}
+      ${statCard('normalizados', summary.normalizedRecords, 'Expedientes normalizados', 'teal', '#/integracion')}
+      ${statCard('pendientes', summary.pendingMatches, 'Coincidencias pendientes', pending > 0 ? 'warn' : '', '#/integracion')}
     </div>
     ${alert}
     <div class="card"><h2>Actividad reciente</h2>

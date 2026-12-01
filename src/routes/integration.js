@@ -22,6 +22,15 @@ router.post('/importar', async (req, res, next) => {
 // GET /api/integracion/expedientes
 router.get('/expedientes', (req, res) => res.json(service.listRecords()));
 
+// GET /api/integracion/expedientes/:id  (original + normalizado)
+router.get('/expedientes/:id', (req, res, next) => {
+  try {
+    res.json(service.getRecordDetail(req.params.id));
+  } catch (err) {
+    next(err);
+  }
+});
+
 // GET /api/integracion/coincidencias?estado=pendiente
 router.get('/coincidencias', (req, res) => res.json(service.listMatches(req.query.estado)));
 

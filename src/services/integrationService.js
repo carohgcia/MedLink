@@ -247,4 +247,10 @@ function getSummary() {
   };
 }
 
-module.exports = { importRecord, resolveMatch, getUnifiedProfile, listMatches, listRecords, getSummary };
+function getRecordDetail(recordId) {
+  const rec = store.getRecord(recordId);
+  if (!rec) throw httpError(404, 'Expediente no encontrado');
+  return rec;
+}
+
+module.exports = { getRecordDetail, importRecord, resolveMatch, getUnifiedProfile, listMatches, listRecords, getSummary };

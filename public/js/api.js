@@ -21,6 +21,12 @@ const api = {
   matches: (status) => request('/api/integracion/coincidencias' + (status ? '?estado=' + status : '')),
   patients: (q) => request('/api/pacientes' + (q ? '?buscar=' + encodeURIComponent(q) : '')),
   profile: (id) => request('/api/integracion/historial/' + encodeURIComponent(id)),
+  recordDetail: (id) => request('/api/integracion/expedientes/' + encodeURIComponent(id)),
+  resolveMatch: (id, action) => request('/api/integracion/coincidencias/' + encodeURIComponent(id) + '/' + action, { method: 'POST' }),
+  ask: (patientId, pregunta) => request('/api/asistente/' + encodeURIComponent(patientId) + '/preguntar', {
+    method: 'POST', body: JSON.stringify({ pregunta }),
+  }),
+  summarize: (patientId) => request('/api/asistente/' + encodeURIComponent(patientId) + '/resumen'),
   hospitals: () => request('/api/hospitales'),
   hospitalRecords: (id) => request('/api/hospitales/' + encodeURIComponent(id) + '/expedientes'),
   importRecord: (hospitalId, recordId) => request('/api/integracion/importar', {
