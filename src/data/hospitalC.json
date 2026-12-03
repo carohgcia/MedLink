@@ -7,7 +7,9 @@
       "paciente": "Juan Pérez",
       "nacimiento": "12/05/1981",
       "grupo_sanguineo": "O positivo",
-      "antecedentes_alergicos": ["Penicilina"],
+      "antecedentes_alergicos": [
+        "Penicilina"
+      ],
       "padecimiento": "Presión arterial alta",
       "fecha_consulta": "05/07/2024"
     },
@@ -19,7 +21,350 @@
       "antecedentes_alergicos": [],
       "padecimiento": "Dolor lumbar",
       "fecha_consulta": "14/08/2024"
+    },
+    {
+      "folio": "C-003",
+      "paciente": "Ana Torres",
+      "nacimiento": "19/07/2000",
+      "grupo_sanguineo": "AB positivo",
+      "antecedentes_alergicos": [
+        "Látex"
+      ],
+      "padecimiento": "Migraña",
+      "fecha_consulta": "03/10/2024"
+    },
+    {
+      "folio": "C-004",
+      "paciente": "Pedro Hernández",
+      "nacimiento": "10/10/1960",
+      "grupo_sanguineo": "AB positivo",
+      "antecedentes_alergicos": [],
+      "padecimiento": "Diabetes mellitus tipo 2",
+      "fecha_consulta": "22/10/2024"
+    },
+    {
+      "folio": "C-005",
+      "paciente": "Sofía Martínez Ruiz",
+      "nacimiento": "25/03/1988",
+      "grupo_sanguineo": "A negativo",
+      "antecedentes_alergicos": [
+        "Ibuprofeno"
+      ],
+      "padecimiento": "Hipotiroidismo",
+      "fecha_consulta": "11/11/2024"
+    },
+    {
+      "folio": "C-010",
+      "paciente": "Ricardo Mendoza Ayala",
+      "nacimiento": "23/07/1969",
+      "grupo_sanguineo": "O positivo",
+      "antecedentes_alergicos": [
+        "Penicilina"
+      ],
+      "padecimiento": "Enfermedad renal crónica",
+      "fecha_consulta": "12/09/2024",
+      "antecedentes_personales_patologicos": [
+        "Enfermedad renal crónica estadio 3",
+        "Hipertensión arterial"
+      ],
+      "cirugias_previas": [
+        "Fístula arteriovenosa (2023)"
+      ],
+      "antecedentes_familiares": [
+        "Padre: enfermedad renal"
+      ]
+    },
+    {
+      "folio": "C-011",
+      "paciente": "Fernando Aguilar Ponce",
+      "nacimiento": "30/11/1977",
+      "grupo_sanguineo": "B positivo",
+      "antecedentes_alergicos": [],
+      "padecimiento": "Apnea obstructiva del sueño",
+      "fecha_consulta": "30/08/2024",
+      "antecedentes_personales_patologicos": [
+        "Apnea del sueño",
+        "Obesidad"
+      ],
+      "cirugias_previas": [
+        "Amigdalectomía (1990)"
+      ],
+      "antecedentes_familiares": [
+        "Padre: apnea del sueño"
+      ]
+    },
+    {
+      "folio": "C-012",
+      "paciente": "Gabriela Ibarra Lozano",
+      "nacimiento": "05/05/1990",
+      "grupo_sanguineo": "O negativo",
+      "antecedentes_alergicos": [
+        "Látex"
+      ],
+      "padecimiento": "Síndrome de ovario poliquístico",
+      "fecha_consulta": "17/10/2024",
+      "antecedentes_personales_patologicos": [
+        "Síndrome de ovario poliquístico"
+      ],
+      "cirugias_previas": [],
+      "antecedentes_familiares": [
+        "Madre: diabetes mellitus tipo 2"
+      ]
+    },
+    {
+      "folio": "C-013",
+      "paciente": "Héctor Salazar Prieto",
+      "nacimiento": "12/09/1950",
+      "grupo_sanguineo": "AB negativo",
+      "antecedentes_alergicos": [
+        "Yodo"
+      ],
+      "padecimiento": "Arritmia (fibrilación auricular)",
+      "fecha_consulta": "21/11/2024",
+      "antecedentes_personales_patologicos": [
+        "Fibrilación auricular",
+        "Hipertensión arterial"
+      ],
+      "cirugias_previas": [
+        "Colocación de marcapasos (2019)"
+      ],
+      "antecedentes_familiares": [
+        "Hermano: infarto al miocardio"
+      ]
+    },
+    {
+      "folio": "C-014",
+      "paciente": "Mónica Reyes Cano",
+      "nacimiento": "28/06/1974",
+      "grupo_sanguineo": "O positivo",
+      "antecedentes_alergicos": [],
+      "padecimiento": "Fibromialgia",
+      "fecha_consulta": "23/04/2024",
+      "antecedentes_personales_patologicos": [
+        "Fibromialgia",
+        "Depresión leve"
+      ],
+      "cirugias_previas": [
+        "Colecistectomía (2009)"
+      ],
+      "antecedentes_familiares": []
+    },
+    {
+      "folio": "C-015",
+      "paciente": "Isabel Fuentes",
+      "nacimiento": "18/08/1982",
+      "grupo_sanguineo": "B positivo",
+      "antecedentes_alergicos": [],
+      "padecimiento": "Colelitiasis",
+      "fecha_consulta": "26/09/2024",
+      "antecedentes_personales_patologicos": [
+        "Colelitiasis"
+      ],
+      "cirugias_previas": [
+        "Cesárea (2014)"
+      ],
+      "antecedentes_familiares": [
+        "Madre: colelitiasis"
+      ]
+    },
+    {
+      "folio": "C-016",
+      "paciente": "Tomás Herrera Quiroz",
+      "nacimiento": "25/12/1958",
+      "grupo_sanguineo": "O positivo",
+      "antecedentes_alergicos": [
+        "Sulfas"
+      ],
+      "padecimiento": "Bronquitis crónica y enfisema",
+      "fecha_consulta": "03/10/2024",
+      "antecedentes_personales_patologicos": [
+        "EPOC",
+        "Tabaquismo por 30 años"
+      ],
+      "cirugias_previas": [],
+      "antecedentes_familiares": [
+        "Padre: cáncer de pulmón"
+      ]
+    },
+    {
+      "folio": "C-017",
+      "paciente": "Camila Vargas Luna",
+      "nacimiento": "03/04/1996",
+      "grupo_sanguineo": "A positivo",
+      "antecedentes_alergicos": [
+        "Níquel"
+      ],
+      "padecimiento": "Dermatitis atópica",
+      "fecha_consulta": "02/09/2024",
+      "antecedentes_personales_patologicos": [
+        "Dermatitis atópica desde la infancia"
+      ],
+      "cirugias_previas": [],
+      "antecedentes_familiares": [
+        "Madre: dermatitis atópica",
+        "Padre: asma"
+      ]
+    },
+    {
+      "folio": "C-018",
+      "paciente": "Natalia Bermúdez Soto",
+      "nacimiento": "09/09/2001",
+      "grupo_sanguineo": "AB negativo",
+      "antecedentes_alergicos": [
+        "Frutos secos"
+      ],
+      "padecimiento": "Síndrome de intestino irritable",
+      "fecha_consulta": "18/07/2024",
+      "antecedentes_personales_patologicos": [
+        "Síndrome de intestino irritable"
+      ],
+      "cirugias_previas": [],
+      "antecedentes_familiares": []
+    },
+    {
+      "folio": "C-019",
+      "paciente": "Adriana Solís Beltrán",
+      "nacimiento": "02/02/1976",
+      "grupo_sanguineo": "O positivo",
+      "antecedentes_alergicos": [
+        "Codeína"
+      ],
+      "padecimiento": "Osteoporosis",
+      "fecha_consulta": "13/08/2024",
+      "antecedentes_personales_patologicos": [
+        "Osteoporosis",
+        "Menopausia temprana"
+      ],
+      "cirugias_previas": [
+        "Histerectomía (2015)"
+      ],
+      "antecedentes_familiares": [
+        "Madre: fractura de cadera"
+      ]
+    },
+    {
+      "folio": "C-020",
+      "paciente": "Emilio Castañeda Rivas",
+      "nacimiento": "11/11/1993",
+      "grupo_sanguineo": "A positivo",
+      "antecedentes_alergicos": [],
+      "padecimiento": "Fractura de radio distal",
+      "fecha_consulta": "02/12/2024",
+      "antecedentes_personales_patologicos": [],
+      "cirugias_previas": [
+        "Fijación con placa y tornillos (2024)"
+      ],
+      "antecedentes_familiares": []
+    },
+    {
+      "folio": "C-021",
+      "paciente": "Rosa María Olvera Téllez",
+      "nacimiento": "19/05/1948",
+      "grupo_sanguineo": "B negativo",
+      "antecedentes_alergicos": [
+        "Penicilina"
+      ],
+      "padecimiento": "Falla cardiaca",
+      "fecha_consulta": "09/05/2024",
+      "antecedentes_personales_patologicos": [
+        "Insuficiencia cardiaca",
+        "Diabetes mellitus tipo 2",
+        "Hipertensión arterial"
+      ],
+      "cirugias_previas": [
+        "Bypass coronario (2010)",
+        "Cirugía de cataratas (2018)"
+      ],
+      "antecedentes_familiares": [
+        "Madre: diabetes",
+        "Padre: infarto"
+      ]
+    },
+    {
+      "folio": "C-022",
+      "paciente": "Juan Pérez",
+      "nacimiento": "12/05/1981",
+      "grupo_sanguineo": "O positivo",
+      "antecedentes_alergicos": [
+        "Penicilina"
+      ],
+      "padecimiento": "Control de presión arterial",
+      "fecha_consulta": "10/12/2024"
+    },
+    {
+      "folio": "C-023",
+      "paciente": "Ana Torres",
+      "nacimiento": "19/07/2000",
+      "grupo_sanguineo": "AB positivo",
+      "antecedentes_alergicos": [
+        "Látex"
+      ],
+      "padecimiento": "Migraña (control)",
+      "fecha_consulta": "11/02/2025"
+    },
+    {
+      "folio": "C-024",
+      "paciente": "Héctor Salazar Prieto",
+      "nacimiento": "12/09/1950",
+      "grupo_sanguineo": "AB negativo",
+      "antecedentes_alergicos": [
+        "Yodo"
+      ],
+      "padecimiento": "Fibrilación auricular (control)",
+      "fecha_consulta": "22/01/2025",
+      "antecedentes_personales_patologicos": [
+        "Fibrilación auricular",
+        "Hipertensión arterial"
+      ],
+      "cirugias_previas": [
+        "Colocación de marcapasos (2019)"
+      ],
+      "antecedentes_familiares": [
+        "Hermano: infarto al miocardio"
+      ]
+    },
+    {
+      "folio": "C-025",
+      "paciente": "Rosa María Olvera Téllez",
+      "nacimiento": "19/05/1948",
+      "grupo_sanguineo": "B negativo",
+      "antecedentes_alergicos": [
+        "Penicilina"
+      ],
+      "padecimiento": "Hipertensión arterial",
+      "fecha_consulta": "12/11/2024",
+      "antecedentes_personales_patologicos": [
+        "Insuficiencia cardiaca",
+        "Diabetes mellitus tipo 2",
+        "Hipertensión arterial"
+      ],
+      "cirugias_previas": [
+        "Bypass coronario (2010)",
+        "Cirugía de cataratas (2018)"
+      ],
+      "antecedentes_familiares": [
+        "Madre: diabetes",
+        "Padre: infarto"
+      ]
+    },
+    {
+      "folio": "C-027",
+      "paciente": "Tomás Herrera Quiroz",
+      "nacimiento": "25/12/1958",
+      "grupo_sanguineo": "O positivo",
+      "antecedentes_alergicos": [
+        "Sulfas"
+      ],
+      "padecimiento": "EPOC (control)",
+      "fecha_consulta": "06/02/2025",
+      "antecedentes_personales_patologicos": [
+        "EPOC",
+        "Tabaquismo por 30 años"
+      ],
+      "cirugias_previas": [],
+      "antecedentes_familiares": [
+        "Padre: cáncer de pulmón"
+      ]
     }
   ]
 }
-

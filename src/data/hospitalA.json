@@ -7,7 +7,9 @@
       "nombre_completo": "Juan Pérez",
       "fecha_nacimiento": "1981-05-12",
       "tipo_sangre": "O+",
-      "alergias": ["Penicilina"],
+      "alergias": [
+        "Penicilina"
+      ],
       "diagnostico": "Hipertensión",
       "fecha_atencion": "2023-03-15"
     },
@@ -25,7 +27,9 @@
       "nombre_completo": "Juan Pérez",
       "fecha_nacimiento": "1975-09-30",
       "tipo_sangre": "B+",
-      "alergias": ["Polen"],
+      "alergias": [
+        "Polen"
+      ],
       "diagnostico": "Gastritis",
       "fecha_atencion": "2023-08-02"
     },
@@ -33,10 +37,422 @@
       "id_expediente": "A-004",
       "nombre_completo": "Carlos Ramírez",
       "fecha_nacimiento": "1968-02-21",
-      "alergias": ["Sulfas"],
+      "alergias": [
+        "Sulfas"
+      ],
       "diagnostico": "Diabetes tipo 2",
       "fecha_atencion": "2023-09-10"
+    },
+    {
+      "id_expediente": "A-005",
+      "nombre_completo": "Ana Torres",
+      "fecha_nacimiento": "2000-07-19",
+      "tipo_sangre": "AB-",
+      "alergias": [
+        "Latex"
+      ],
+      "diagnostico": "Migraña",
+      "fecha_atencion": "2024-05-10"
+    },
+    {
+      "id_expediente": "A-006",
+      "nombre_completo": "Luis Gómez",
+      "fecha_nacimiento": "1995-01-08",
+      "tipo_sangre": "O-",
+      "alergias": [],
+      "diagnostico": "Lumbalgia",
+      "fecha_atencion": "2024-09-02"
+    },
+    {
+      "id_expediente": "A-007",
+      "nombre_completo": "Sofía Martínez Ruiz",
+      "fecha_nacimiento": "1988-03-25",
+      "tipo_sangre": "A-",
+      "alergias": [
+        "Ibuprofeno"
+      ],
+      "diagnostico": "Hipotiroidismo",
+      "fecha_atencion": "2024-02-14"
+    },
+    {
+      "id_expediente": "A-012",
+      "nombre_completo": "Ricardo Mendoza Ayala",
+      "fecha_nacimiento": "1969-07-23",
+      "tipo_sangre": "O+",
+      "alergias": [
+        "Penicilina"
+      ],
+      "diagnostico": "Enfermedad renal crónica",
+      "fecha_atencion": "2023-10-04",
+      "antecedentes_patologicos": [
+        "Enfermedad renal crónica estadio 3",
+        "Hipertensión arterial"
+      ],
+      "antecedentes_quirurgicos": [
+        "Fístula arteriovenosa (2023)"
+      ],
+      "antecedentes_heredofamiliares": [
+        "Padre: enfermedad renal"
+      ]
+    },
+    {
+      "id_expediente": "A-013",
+      "nombre_completo": "Patricia Villalobos Meza",
+      "fecha_nacimiento": "1983-03-09",
+      "tipo_sangre": "A+",
+      "alergias": [
+        "Naproxeno"
+      ],
+      "diagnostico": "Artritis reumatoide",
+      "fecha_atencion": "2024-01-25",
+      "antecedentes_patologicos": [
+        "Artritis reumatoide desde 2017"
+      ],
+      "antecedentes_quirurgicos": [],
+      "antecedentes_heredofamiliares": [
+        "Madre: artritis reumatoide"
+      ]
+    },
+    {
+      "id_expediente": "A-014",
+      "nombre_completo": "Gabriela Ibarra Lozano",
+      "fecha_nacimiento": "1990-05-05",
+      "tipo_sangre": "O-",
+      "alergias": [
+        "Látex"
+      ],
+      "diagnostico": "Síndrome de ovario poliquístico",
+      "fecha_atencion": "2024-03-27",
+      "antecedentes_patologicos": [
+        "Síndrome de ovario poliquístico"
+      ],
+      "antecedentes_quirurgicos": [],
+      "antecedentes_heredofamiliares": [
+        "Madre: diabetes mellitus tipo 2"
+      ]
+    },
+    {
+      "id_expediente": "A-015",
+      "nombre_completo": "Héctor Salazar Prieto",
+      "fecha_nacimiento": "1950-09-12",
+      "tipo_sangre": "AB+",
+      "alergias": [
+        "Yodo"
+      ],
+      "diagnostico": "Fibrilación auricular",
+      "fecha_atencion": "2023-06-13",
+      "antecedentes_patologicos": [
+        "Fibrilación auricular",
+        "Hipertensión arterial"
+      ],
+      "antecedentes_quirurgicos": [
+        "Colocación de marcapasos (2019)"
+      ],
+      "antecedentes_heredofamiliares": [
+        "Hermano: infarto al miocardio"
+      ]
+    },
+    {
+      "id_expediente": "A-016",
+      "nombre_completo": "Valeria Domínguez Cruz",
+      "fecha_nacimiento": "1999-02-14",
+      "tipo_sangre": "A-",
+      "alergias": [],
+      "diagnostico": "Faringitis aguda",
+      "fecha_atencion": "2024-05-22",
+      "antecedentes_patologicos": [],
+      "antecedentes_quirurgicos": [],
+      "antecedentes_heredofamiliares": []
+    },
+    {
+      "id_expediente": "A-017",
+      "nombre_completo": "Óscar Ledesma Barrera",
+      "fecha_nacimiento": "1965-01-17",
+      "tipo_sangre": "A+",
+      "alergias": [
+        "Aspirina"
+      ],
+      "diagnostico": "Hiperplasia prostática benigna",
+      "fecha_atencion": "2023-09-19",
+      "antecedentes_patologicos": [
+        "Hiperplasia prostática benigna"
+      ],
+      "antecedentes_quirurgicos": [
+        "Cirugía de cataratas (2021)"
+      ],
+      "antecedentes_heredofamiliares": [
+        "Padre: cáncer de próstata"
+      ]
+    },
+    {
+      "id_expediente": "A-018",
+      "nombre_completo": "Isabel Fuentes Ruiz",
+      "fecha_nacimiento": "1982-08-18",
+      "tipo_sangre": "B+",
+      "alergias": [],
+      "diagnostico": "Colelitiasis",
+      "fecha_atencion": "2024-02-08",
+      "antecedentes_patologicos": [
+        "Colelitiasis"
+      ],
+      "antecedentes_quirurgicos": [
+        "Cesárea (2014)"
+      ],
+      "antecedentes_heredofamiliares": [
+        "Madre: colelitiasis"
+      ]
+    },
+    {
+      "id_expediente": "A-019",
+      "nombre_completo": "Tomás Herrera Quiroz",
+      "fecha_nacimiento": "1958-12-25",
+      "tipo_sangre": "O+",
+      "alergias": [
+        "Sulfas"
+      ],
+      "diagnostico": "Enfermedad pulmonar obstructiva crónica",
+      "fecha_atencion": "2023-12-11",
+      "antecedentes_patologicos": [
+        "EPOC",
+        "Tabaquismo por 30 años"
+      ],
+      "antecedentes_quirurgicos": [],
+      "antecedentes_heredofamiliares": [
+        "Padre: cáncer de pulmón"
+      ]
+    },
+    {
+      "id_expediente": "A-020",
+      "nombre_completo": "Raúl Esquivel Montes",
+      "fecha_nacimiento": "1971-03-15",
+      "tipo_sangre": "O+",
+      "alergias": [],
+      "diagnostico": "Gota",
+      "fecha_atencion": "2024-04-16",
+      "antecedentes_patologicos": [
+        "Gota",
+        "Hiperuricemia"
+      ],
+      "antecedentes_quirurgicos": [
+        "Artroscopia de rodilla (2016)"
+      ],
+      "antecedentes_heredofamiliares": [
+        "Padre: gota"
+      ]
+    },
+    {
+      "id_expediente": "A-021",
+      "nombre_completo": "Javier Cordero Lima",
+      "fecha_nacimiento": "1989-07-07",
+      "tipo_sangre": "B+",
+      "alergias": [
+        "Lactosa"
+      ],
+      "diagnostico": "Colitis ulcerosa",
+      "fecha_atencion": "2024-01-30",
+      "antecedentes_patologicos": [
+        "Colitis ulcerosa desde 2019"
+      ],
+      "antecedentes_quirurgicos": [],
+      "antecedentes_heredofamiliares": [
+        "Tía: enfermedad de Crohn"
+      ]
+    },
+    {
+      "id_expediente": "A-022",
+      "nombre_completo": "Emilio Castañeda Rivas",
+      "fecha_nacimiento": "1993-11-11",
+      "tipo_sangre": "A+",
+      "alergias": [],
+      "diagnostico": "Fractura de radio distal",
+      "fecha_atencion": "2024-06-04",
+      "antecedentes_patologicos": [],
+      "antecedentes_quirurgicos": [
+        "Fijación con placa y tornillos (2024)"
+      ],
+      "antecedentes_heredofamiliares": []
+    },
+    {
+      "id_expediente": "A-023",
+      "nombre_completo": "Rosa María Olvera Téllez",
+      "fecha_nacimiento": "1948-05-19",
+      "tipo_sangre": "B-",
+      "alergias": [
+        "Penicilina"
+      ],
+      "diagnostico": "Insuficiencia cardiaca",
+      "fecha_atencion": "2023-05-17",
+      "antecedentes_patologicos": [
+        "Insuficiencia cardiaca",
+        "Diabetes mellitus tipo 2",
+        "Hipertensión arterial"
+      ],
+      "antecedentes_quirurgicos": [
+        "Bypass coronario (2010)",
+        "Cirugía de cataratas (2018)"
+      ],
+      "antecedentes_heredofamiliares": [
+        "Madre: diabetes",
+        "Padre: infarto"
+      ]
+    },
+    {
+      "id_expediente": "A-024",
+      "nombre_completo": "Juan Pérez",
+      "fecha_nacimiento": "1981-05-12",
+      "tipo_sangre": "O+",
+      "alergias": [
+        "Penicilina"
+      ],
+      "diagnostico": "Control de hipertensión arterial",
+      "fecha_atencion": "2023-09-27"
+    },
+    {
+      "id_expediente": "A-025",
+      "nombre_completo": "Juan Pérez",
+      "fecha_nacimiento": "1981-05-12",
+      "tipo_sangre": "O+",
+      "alergias": [
+        "Penicilina"
+      ],
+      "diagnostico": "Dislipidemia",
+      "fecha_atencion": "2023-12-12"
+    },
+    {
+      "id_expediente": "A-026",
+      "nombre_completo": "Juan Pérez",
+      "fecha_nacimiento": "1981-05-12",
+      "tipo_sangre": "O+",
+      "alergias": [
+        "Penicilina"
+      ],
+      "diagnostico": "Hipertensión arterial",
+      "fecha_atencion": "2025-02-18"
+    },
+    {
+      "id_expediente": "A-027",
+      "nombre_completo": "María López Hernández",
+      "fecha_nacimiento": "1990-11-03",
+      "tipo_sangre": "A+",
+      "alergias": [],
+      "diagnostico": "Asma (control)",
+      "fecha_atencion": "2023-11-14"
+    },
+    {
+      "id_expediente": "A-028",
+      "nombre_completo": "María López Hernández",
+      "fecha_nacimiento": "1990-11-03",
+      "tipo_sangre": "A+",
+      "alergias": [],
+      "diagnostico": "Rinitis alérgica",
+      "fecha_atencion": "2024-09-03"
+    },
+    {
+      "id_expediente": "A-029",
+      "nombre_completo": "Ana Torres",
+      "fecha_nacimiento": "2000-07-19",
+      "tipo_sangre": "AB-",
+      "alergias": [
+        "Latex"
+      ],
+      "diagnostico": "Cefalea tensional",
+      "fecha_atencion": "2024-11-19"
+    },
+    {
+      "id_expediente": "A-030",
+      "nombre_completo": "Héctor Salazar Prieto",
+      "fecha_nacimiento": "1950-09-12",
+      "tipo_sangre": "AB+",
+      "alergias": [
+        "Yodo"
+      ],
+      "diagnostico": "Hipertensión arterial",
+      "fecha_atencion": "2023-10-24",
+      "antecedentes_patologicos": [
+        "Fibrilación auricular",
+        "Hipertensión arterial"
+      ],
+      "antecedentes_quirurgicos": [
+        "Colocación de marcapasos (2019)"
+      ],
+      "antecedentes_heredofamiliares": [
+        "Hermano: infarto al miocardio"
+      ]
+    },
+    {
+      "id_expediente": "A-031",
+      "nombre_completo": "Rosa María Olvera Téllez",
+      "fecha_nacimiento": "1948-05-19",
+      "tipo_sangre": "B-",
+      "alergias": [
+        "Penicilina"
+      ],
+      "diagnostico": "Diabetes mellitus tipo 2",
+      "fecha_atencion": "2023-08-29",
+      "antecedentes_patologicos": [
+        "Insuficiencia cardiaca",
+        "Diabetes mellitus tipo 2",
+        "Hipertensión arterial"
+      ],
+      "antecedentes_quirurgicos": [
+        "Bypass coronario (2010)",
+        "Cirugía de cataratas (2018)"
+      ],
+      "antecedentes_heredofamiliares": [
+        "Madre: diabetes",
+        "Padre: infarto"
+      ]
+    },
+    {
+      "id_expediente": "A-033",
+      "nombre_completo": "Tomás Herrera Quiroz",
+      "fecha_nacimiento": "1958-12-25",
+      "tipo_sangre": "O+",
+      "alergias": [
+        "Sulfas"
+      ],
+      "diagnostico": "Neumonía",
+      "fecha_atencion": "2024-02-28",
+      "antecedentes_patologicos": [
+        "EPOC",
+        "Tabaquismo por 30 años"
+      ],
+      "antecedentes_quirurgicos": [],
+      "antecedentes_heredofamiliares": [
+        "Padre: cáncer de pulmón"
+      ]
+    },
+    {
+      "id_expediente": "A-035",
+      "nombre_completo": "Sofía Martínez Ruiz",
+      "fecha_nacimiento": "1988-03-25",
+      "tipo_sangre": "A-",
+      "alergias": [
+        "Ibuprofeno"
+      ],
+      "diagnostico": "Hipotiroidismo (control)",
+      "fecha_atencion": "2024-08-21"
+    },
+    {
+      "id_expediente": "A-036",
+      "nombre_completo": "Ricardo Mendoza Ayala",
+      "fecha_nacimiento": "1969-07-23",
+      "tipo_sangre": "O+",
+      "alergias": [
+        "Penicilina"
+      ],
+      "diagnostico": "Hipertensión arterial",
+      "fecha_atencion": "2024-02-14",
+      "antecedentes_patologicos": [
+        "Enfermedad renal crónica estadio 3",
+        "Hipertensión arterial"
+      ],
+      "antecedentes_quirurgicos": [
+        "Fístula arteriovenosa (2023)"
+      ],
+      "antecedentes_heredofamiliares": [
+        "Padre: enfermedad renal"
+      ]
     }
   ]
 }
-

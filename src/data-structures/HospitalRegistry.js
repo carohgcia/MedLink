@@ -7,7 +7,7 @@ class HospitalRegistry {
     this.hospitals = new Map();  // Map<id, hospital>
   }
 
-  // Registra un hospital. Devuelve false si ya existía. O(1)
+  // Registra un hospital. Devuelve false si ya existía. 
   register(hospital) {
     if (this.ids.has(hospital.id)) return false;
     this.ids.add(hospital.id);

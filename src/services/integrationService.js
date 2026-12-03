@@ -83,6 +83,22 @@ function detectMatches(rec) {
   return created;
 }
 
+// Consultas del mismo hospital: si ya hay un expediente asignado con el mismo nombre,
+// la misma fecha de nacimiento y un tipo de sangre que no contradice, es el mismo paciente.
+function findSameHospitalPatient(rec) {
+  const n = rec.normalized;
+  if (!n.name || !n.birthDate) return null;
+  const key = normalizeText(n.name);
+  for (const r of store.allRecords()) {
+    if (r.recordId === rec.recordId || r.hospitalId !== rec.hospitalId || !r.patientId) continue;
+    const m = r.normalized;
+    if (normalizeText(m.name) !== key || m.birthDate !== n.birthDate) continue;
+    if (m.bloodType && n.bloodType && m.bloodType !== n.bloodType) continue;
+    return r.patientId;
+  }
+  return null;
+}
+
 // ---------- Importar ----------
 async function importRecord(hospitalId, recordId) {
   const hospital = hospitalService.getHospital(hospitalId);
@@ -106,8 +122,15 @@ async function importRecord(hospitalId, recordId) {
   store.addRecord(rec);
   db.saveRecord(rec);
 
-  const newMatches = detectMatches(rec);
-  if (newMatches.length === 0) assignNew(rec);
+  let newMatches = [];
+  const samePatientId = findSameHospitalPatient(rec);
+  if (samePatientId) {
+    rec.autoLinked = true; // misma persona dentro del mismo hospital
+    attach(rec, patientService.getPatient(samePatientId));
+  } else {
+    newMatches = detectMatches(rec);
+    if (newMatches.length === 0) assignNew(rec);
+  }
 
   return { record: rec, newMatches };
 }

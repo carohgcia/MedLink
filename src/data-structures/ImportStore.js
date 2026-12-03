@@ -9,7 +9,7 @@ class ImportStore {
   }
 
   hasRecord(recordId) {
-    return this.importedIds.has(recordId); // O(1)
+    return this.importedIds.has(recordId); 
   }
 
   addRecord(rec) {

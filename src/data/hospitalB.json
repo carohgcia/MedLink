@@ -7,7 +7,9 @@
       "patient_name": "Juan Pérez",
       "birth_date": "1981-05-12",
       "blood_group": "O+",
-      "allergy_list": ["Penicillin"],
+      "allergy_list": [
+        "Penicillin"
+      ],
       "medical_diagnosis": "Hypertension",
       "visit_date": "2024-01-18"
     },
@@ -25,10 +27,408 @@
       "patient_name": "Ana Torres",
       "birth_date": "2000-07-19",
       "blood_group": "AB-",
-      "allergy_list": ["Latex"],
+      "allergy_list": [
+        "Latex"
+      ],
       "medical_diagnosis": "Migraine",
       "visit_date": "2024-04-05"
+    },
+    {
+      "record_id": "B-004",
+      "patient_name": "Carlos Ramirez Soto",
+      "birth_date": "1968-02-21",
+      "blood_group": "B+",
+      "allergy_list": [
+        "Sulfonamides"
+      ],
+      "medical_diagnosis": "Type 2 diabetes",
+      "visit_date": "2024-03-12"
+    },
+    {
+      "record_id": "B-005",
+      "patient_name": "Maria Fernanda Ortiz",
+      "birth_date": "1993-06-17",
+      "blood_group": "O positive",
+      "allergy_list": [
+        "Aspirin"
+      ],
+      "medical_diagnosis": "Gastritis",
+      "visit_date": "2024-06-20"
+    },
+    {
+      "record_id": "B-006",
+      "patient_name": "Sofia Martinez Ruiz",
+      "birth_date": "1988-03-25",
+      "blood_group": "A negative",
+      "allergy_list": [
+        "Ibuprofen"
+      ],
+      "medical_diagnosis": "Hypothyroidism",
+      "visit_date": "2024-07-30"
+    },
+    {
+      "record_id": "B-011",
+      "patient_name": "Ricardo Mendoza Ayala",
+      "birth_date": "1969-07-23",
+      "blood_group": "O positive",
+      "allergy_list": [
+        "Penicillin"
+      ],
+      "medical_diagnosis": "Chronic kidney disease",
+      "visit_date": "2024-03-19",
+      "past_medical_history": [
+        "Stage 3 chronic kidney disease",
+        "Hypertension"
+      ],
+      "surgical_history": [
+        "Arteriovenous fistula (2023)"
+      ],
+      "family_history": [
+        "Father: kidney disease"
+      ]
+    },
+    {
+      "record_id": "B-012",
+      "patient_name": "Patricia Villalobos Meza",
+      "birth_date": "1983-03-09",
+      "blood_group": "A+",
+      "allergy_list": [
+        "Naproxen"
+      ],
+      "medical_diagnosis": "Rheumatoid arthritis",
+      "visit_date": "2024-07-08",
+      "past_medical_history": [
+        "Rheumatoid arthritis since 2017"
+      ],
+      "surgical_history": [],
+      "family_history": [
+        "Mother: rheumatoid arthritis"
+      ]
+    },
+    {
+      "record_id": "B-013",
+      "patient_name": "Fernando Aguilar Ponce",
+      "birth_date": "1977-11-30",
+      "blood_group": "B positive",
+      "allergy_list": [],
+      "medical_diagnosis": "Obstructive sleep apnea",
+      "visit_date": "2024-02-06",
+      "past_medical_history": [
+        "Sleep apnea",
+        "Obesity"
+      ],
+      "surgical_history": [
+        "Tonsillectomy (1990)"
+      ],
+      "family_history": [
+        "Father: sleep apnea"
+      ]
+    },
+    {
+      "record_id": "B-014",
+      "patient_name": "Hector Salazar Prieto",
+      "birth_date": "1950-09-12",
+      "blood_group": "AB+",
+      "allergy_list": [
+        "Iodine"
+      ],
+      "medical_diagnosis": "Atrial fibrillation",
+      "visit_date": "2024-01-09",
+      "past_medical_history": [
+        "Atrial fibrillation",
+        "Hypertension"
+      ],
+      "surgical_history": [
+        "Pacemaker implantation (2019)"
+      ],
+      "family_history": [
+        "Brother: myocardial infarction"
+      ]
+    },
+    {
+      "record_id": "B-015",
+      "patient_name": "Andres Pacheco Nunez",
+      "birth_date": "1986-10-21",
+      "blood_group": "B negative",
+      "allergy_list": [],
+      "medical_diagnosis": "Herniated disc",
+      "visit_date": "2024-06-11",
+      "past_medical_history": [
+        "L4-L5 herniated disc"
+      ],
+      "surgical_history": [
+        "Lumbar discectomy (2022)"
+      ],
+      "family_history": []
+    },
+    {
+      "record_id": "B-016",
+      "patient_name": "Oscar Ledezma Barrera",
+      "birth_date": "1965-01-17",
+      "blood_group": "A+",
+      "allergy_list": [
+        "Penicillin"
+      ],
+      "medical_diagnosis": "Benign prostatic hyperplasia",
+      "visit_date": "2024-05-07",
+      "past_medical_history": [
+        "Benign prostatic hyperplasia"
+      ],
+      "surgical_history": [
+        "Cataract surgery (2021)"
+      ],
+      "family_history": [
+        "Father: prostate cancer"
+      ]
+    },
+    {
+      "record_id": "B-017",
+      "patient_name": "Tomas Herrera Quiroz",
+      "birth_date": "1958-12-25",
+      "blood_group": "O positive",
+      "allergy_list": [
+        "Sulfonamides"
+      ],
+      "medical_diagnosis": "Chronic obstructive pulmonary disease",
+      "visit_date": "2024-04-30",
+      "past_medical_history": [
+        "COPD",
+        "30-year smoking history"
+      ],
+      "surgical_history": [],
+      "family_history": [
+        "Father: lung cancer"
+      ]
+    },
+    {
+      "record_id": "B-018",
+      "patient_name": "Camila Vargas Luna",
+      "birth_date": "1996-04-03",
+      "blood_group": "A+",
+      "allergy_list": [
+        "Nickel"
+      ],
+      "medical_diagnosis": "Atopic dermatitis",
+      "visit_date": "2024-03-05",
+      "past_medical_history": [
+        "Atopic dermatitis since childhood"
+      ],
+      "surgical_history": [],
+      "family_history": [
+        "Mother: atopic dermatitis",
+        "Father: asthma"
+      ]
+    },
+    {
+      "record_id": "B-019",
+      "patient_name": "Javier Cordero Lima",
+      "birth_date": "1989-07-07",
+      "allergy_list": [
+        "Lactose"
+      ],
+      "medical_diagnosis": "Ulcerative colitis",
+      "visit_date": "2024-06-25",
+      "past_medical_history": [
+        "Ulcerative colitis since 2019"
+      ],
+      "surgical_history": [],
+      "family_history": [
+        "Aunt: Crohn disease"
+      ]
+    },
+    {
+      "record_id": "B-020",
+      "patient_name": "Adriana Solis Beltran",
+      "birth_date": "1976-02-02",
+      "blood_group": "O+",
+      "allergy_list": [
+        "Codeine"
+      ],
+      "medical_diagnosis": "Osteoporosis",
+      "visit_date": "2024-02-19",
+      "past_medical_history": [
+        "Osteoporosis",
+        "Early menopause"
+      ],
+      "surgical_history": [
+        "Hysterectomy (2015)"
+      ],
+      "family_history": [
+        "Mother: hip fracture"
+      ]
+    },
+    {
+      "record_id": "B-021",
+      "patient_name": "Rosa Maria Olvera Tellez",
+      "birth_date": "1948-05-19",
+      "blood_group": "B negative",
+      "allergy_list": [
+        "Penicillin"
+      ],
+      "medical_diagnosis": "Heart failure",
+      "visit_date": "2023-11-28",
+      "past_medical_history": [
+        "Heart failure",
+        "Type 2 diabetes",
+        "Hypertension"
+      ],
+      "surgical_history": [
+        "Coronary bypass (2010)",
+        "Cataract surgery (2018)"
+      ],
+      "family_history": [
+        "Mother: diabetes",
+        "Father: heart attack"
+      ]
+    },
+    {
+      "record_id": "B-022",
+      "patient_name": "Diego Armando Luna",
+      "birth_date": "1994-12-12",
+      "blood_group": "O+",
+      "allergy_list": [],
+      "medical_diagnosis": "Acute gastroenteritis",
+      "visit_date": "2024-09-09",
+      "past_medical_history": [],
+      "surgical_history": [
+        "Appendectomy (2010)"
+      ],
+      "family_history": []
+    },
+    {
+      "record_id": "B-023",
+      "patient_name": "Ana Torres",
+      "birth_date": "1987-01-30",
+      "blood_group": "O positive",
+      "allergy_list": [
+        "Pollen"
+      ],
+      "medical_diagnosis": "Acute bronchitis",
+      "visit_date": "2024-11-14",
+      "past_medical_history": [],
+      "surgical_history": [],
+      "family_history": [
+        "Mother: asthma"
+      ]
+    },
+    {
+      "record_id": "B-024",
+      "patient_name": "Juan Pérez",
+      "birth_date": "1981-05-12",
+      "blood_group": "O+",
+      "allergy_list": [
+        "Penicillin"
+      ],
+      "medical_diagnosis": "Low back pain",
+      "visit_date": "2024-04-22"
+    },
+    {
+      "record_id": "B-025",
+      "patient_name": "Juan Pérez",
+      "birth_date": "1981-05-12",
+      "blood_group": "O+",
+      "allergy_list": [
+        "Penicillin"
+      ],
+      "medical_diagnosis": "Acute respiratory infection",
+      "visit_date": "2024-10-09"
+    },
+    {
+      "record_id": "B-026",
+      "patient_name": "Maria Lopez Hernandez",
+      "birth_date": "1990-11-03",
+      "blood_group": "A positive",
+      "allergy_list": [],
+      "medical_diagnosis": "Acute bronchitis",
+      "visit_date": "2024-06-11"
+    },
+    {
+      "record_id": "B-027",
+      "patient_name": "Ana Torres",
+      "birth_date": "2000-07-19",
+      "blood_group": "AB-",
+      "allergy_list": [
+        "Latex"
+      ],
+      "medical_diagnosis": "Chronic migraine",
+      "visit_date": "2024-12-03"
+    },
+    {
+      "record_id": "B-028",
+      "patient_name": "Hector Salazar Prieto",
+      "birth_date": "1950-09-12",
+      "blood_group": "AB+",
+      "allergy_list": [
+        "Iodine"
+      ],
+      "medical_diagnosis": "Anticoagulation monitoring",
+      "visit_date": "2024-05-14",
+      "past_medical_history": [
+        "Atrial fibrillation",
+        "Hypertension"
+      ],
+      "surgical_history": [
+        "Pacemaker implantation (2019)"
+      ],
+      "family_history": [
+        "Brother: myocardial infarction"
+      ]
+    },
+    {
+      "record_id": "B-029",
+      "patient_name": "Rosa Maria Olvera Tellez",
+      "birth_date": "1948-05-19",
+      "blood_group": "B negative",
+      "allergy_list": [
+        "Penicillin"
+      ],
+      "medical_diagnosis": "Heart failure follow-up",
+      "visit_date": "2024-02-13",
+      "past_medical_history": [
+        "Heart failure",
+        "Type 2 diabetes",
+        "Hypertension"
+      ],
+      "surgical_history": [
+        "Coronary bypass (2010)",
+        "Cataract surgery (2018)"
+      ],
+      "family_history": [
+        "Mother: diabetes",
+        "Father: heart attack"
+      ]
+    },
+    {
+      "record_id": "B-031",
+      "patient_name": "Sofia Martinez Ruiz",
+      "birth_date": "1988-03-25",
+      "blood_group": "A negative",
+      "allergy_list": [
+        "Ibuprofen"
+      ],
+      "medical_diagnosis": "Hypothyroidism follow-up",
+      "visit_date": "2025-01-28"
+    },
+    {
+      "record_id": "B-032",
+      "patient_name": "Ricardo Mendoza Ayala",
+      "birth_date": "1969-07-23",
+      "blood_group": "O positive",
+      "allergy_list": [
+        "Penicillin"
+      ],
+      "medical_diagnosis": "Anemia",
+      "visit_date": "2024-09-04",
+      "past_medical_history": [
+        "Stage 3 chronic kidney disease",
+        "Hypertension"
+      ],
+      "surgical_history": [
+        "Arteriovenous fistula (2023)"
+      ],
+      "family_history": [
+        "Father: kidney disease"
+      ]
     }
   ]
 }
-

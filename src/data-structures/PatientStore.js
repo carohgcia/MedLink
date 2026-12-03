@@ -10,13 +10,12 @@ class PatientStore {
     this.counter = 0;
   }
 
-  // Genera un identificador interno único
   _generateId() {
     this.counter += 1;
     return 'P-' + String(this.counter).padStart(4, '0');
   }
 
-  // Registra un paciente nuevo. O(1)
+  // Registrar un paciente nuevo
   add(data) {
     const id = this._generateId();
     const patient = {
@@ -25,25 +24,25 @@ class PatientStore {
       birthDate: data.birthDate,
       sex: data.sex || null,
       bloodType: data.bloodType || null,
-      allergies: data.allergies || [],      // Array
-      records: [],                          // Array de expedientes asociados
-      recordIds: new Set(),                 // Set para evitar duplicados
+      allergies: data.allergies || [],      
+      records: [],                          
+      recordIds: new Set(),                 
     };
     this.patients.set(id, patient);
     return patient;
   }
 
-  // Busca por ID. O(1)
+  // Buscar por ID
   getById(id) {
     return this.patients.get(id) || null;
   }
 
-  // Devuelve todos los pacientes como arreglo. O(n)
+  // Devuelve todos los pacientes como arreglo
   getAll() {
     return Array.from(this.patients.values());
   }
 
-  // Cantidad de pacientes. O(1)
+  // Cantidad de pacientes
   count() {
     return this.patients.size;
   }
