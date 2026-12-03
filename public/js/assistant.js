@@ -42,19 +42,41 @@ async function renderAssistant(view, param) {
   const input = document.getElementById('question');
   const patientId = () => document.getElementById('pat-select').value;
 
-  function addBubble(text, cls, sources) {
+  const KEY = () => 'medlink-chat-' + patientId();
+  function loadMessages() {
+    try { return JSON.parse(sessionStorage.getItem(KEY())) || []; } catch (e) { return []; }
+  }
+  function saveMessage(m) {
+    try {
+      const all = loadMessages();
+      all.push(m);
+      sessionStorage.setItem(KEY(), JSON.stringify(all));
+    } catch (e) { /* si el navegador no permite guardar, el chat sigue funcionando */ }
+  }
+  // Restaurar la conversación guardada de este paciente
+  loadMessages().forEach((m) => {
+    const div = document.createElement('div');
+    div.className = 'bubble ' + m.cls;
+    div.innerHTML = esc(m.text).replace(/\n/g, '<br>') +
+      (m.sources && m.sources.length ? `<div class="muted" style="margin-top:6px">Fuentes: ${esc(m.sources.join(', '))}</div>` : '');
+    chat.appendChild(div);
+  });
+  chat.scrollTop = chat.scrollHeight;
+
+  function addBubble(text, cls, sources, temp = false) {
     const div = document.createElement('div');
     div.className = 'bubble ' + cls;
     div.innerHTML = esc(text).replace(/\n/g, '<br>') +
       (sources && sources.length ? `<div class="muted" style="margin-top:6px">Fuentes: ${esc(sources.join(', '))}</div>` : '');
     chat.appendChild(div);
     chat.scrollTop = chat.scrollHeight;
+    if (!temp) saveMessage({ text, cls, sources });
     return div;
   }
 
   async function run(label, call) {
     addBubble(label, 'user');
-    const wait = addBubble('Consultando el expediente…', 'ai');
+    const wait = addBubble('Consultando el expediente…', 'ai', null, true);
     document.querySelectorAll('#btn-send, #btn-summary, [data-q]').forEach((b) => (b.disabled = true));
     try {
       const r = await call();

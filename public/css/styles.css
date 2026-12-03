@@ -130,3 +130,6 @@ tr.changed td { background: var(--teal-soft); }
 a.card.stat { display: flex; flex-direction: column; align-items: flex-start; cursor: pointer; }
 a.card.stat:hover { border-color: var(--blue); transform: translateY(-2px); }
 a.card.stat.warn:hover { border-color: var(--warn); }
+
+/* ---------- Chat más alto ---------- */
+.chat { max-height: none; height: calc(100vh - 430px); min-height: 360px; }
